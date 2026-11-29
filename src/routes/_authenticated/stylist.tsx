@@ -49,7 +49,9 @@ function Stylist() {
   const endRef = useRef<HTMLDivElement>(null);
   const today = todayISO();
 
-  useEffect(() => endRef.current?.scrollIntoView({ behavior: "smooth" }), [msgs, busy]);
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [msgs, busy]);
 
   const send = async (content: string) => {
     const q = content.trim();
