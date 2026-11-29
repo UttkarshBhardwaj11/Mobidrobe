@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { generateChatCompletion, GatewayError } from "@lovable.dev/ai-gateway";
+import { needsOccasion } from "./conversation";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { fetchWardrobeWith } from "@/lib/wardrobe/fetch";
 import { SWATCHES } from "@/lib/wardrobe/colors";
@@ -112,6 +113,9 @@ export const askStylist = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }): Promise<{ ok: true; reply: string; outfits: StylistOutfit[] } | { ok: false; error: string }> => {
     try {
+      if (needsOccasion(data.messages)) {
+        return { ok: true, reply: "What's the occasion—casual, work/formal, a party, or a wedding?", outfits: [] };
+      }
       const w = await fetchWardrobeWith(context.supabase, context.userId);
       const active = w.garments.filter((g) => !g.deleted_at);
       const occBy = new Map<string, string[]>();
@@ -133,6 +137,7 @@ export const askStylist = createServerFn({ method: "POST" })
         .join("\n");
 
       const system = `You are Mobidrobe's personal stylist: warm, concise, editorial. Only suggest pieces from the user's wardrobe below, referenced by exact id. A complete outfit is either a top + bottom + footwear (optionally outerwear), or an ethnic piece + footwear. Suggest 0-3 outfits; give a short reply (under 90 words) explaining your styling thinking. If the user only chats, outfits can be empty.
+Before recommending outfits, establish the occasion from the user's messages. Today, tonight, weather, wardrobe tags and calendar entries alone do not establish their intended occasion. If it is missing or ambiguous, ask one short question about the occasion and return an empty outfits array. Once the user answers, use that answer and the previous request to recommend outfits without asking again. Never assume casual by default.
 Today: ${data.today}${data.weather ? `\nWeather: ${data.weather}` : ""}
 Wardrobe (id | name | category | colour | occasions | last worn):
 ${catalog || "(empty)"}
