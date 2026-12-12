@@ -11,9 +11,9 @@
   },
   "mcp": {
     "server": {
-      "name": "wear-again-wardrobe-planner",
+      "name": "mobidrobe",
       "version": "0.1.0",
-      "title": "Wear Again Wardrobe Planner"
+      "title": "Mobidrobe"
     },
     "tools": [
       {

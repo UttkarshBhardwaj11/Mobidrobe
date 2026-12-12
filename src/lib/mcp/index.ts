@@ -9,8 +9,8 @@ import suggestOutfits from "./tools/suggest-outfits";
 const projectRef = import.meta.env["VITE_SUPABASE_PROJECT_ID"] ?? "project-ref-unset";
 
 export default defineMcp({
-  name: "wear-again-wardrobe-planner",
-  title: "Wear Again Wardrobe Planner",
+  name: "mobidrobe",
+  title: "Mobidrobe",
   version: "0.1.0",
   instructions:
     "Tools for the user's Mobidrobe wardrobe: browse their pieces, see what's on their outfit calendar, get outfit suggestions for an occasion and date, and lock an outfit to the calendar. All data belongs to the signed-in user.",

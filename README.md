@@ -1,4 +1,4 @@
-# Wear Again Wardrobe Planner
+# Mobidrobe
 
 Build "Mobidrobe" for mobile web based on the attached product spec, screen designs (reference for layout + visual feel), and updated data model.
 
@@ -29,7 +29,7 @@ Warm Linen (#FAF9F7) canvas, Terracotta (#B86B28) primary accents, Deep Umber (#
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://wear-again-wardrobe-planner.lovable.app
+**Live app**: https://mobidrobe.lovable.app
 
 ## Build with Lovable
 
